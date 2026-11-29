@@ -300,6 +300,7 @@ document and why; what the owner should check on a physical phone, tablet and de
    `main` branch at the final commit, not a branch or a bot's pull request.
 7. **Dependency bots.** Dependabot is configured weekly, grouped, with at most three open pull requests. The builder
    merges or closes the pull requests it caused (after CI is green) before the final report, so a new repo does not
-   open with a pile of stale bot branches.
+   open with a pile of stale bot branches. If the environment denies the merge, the builder does not work around it:
+   it lists each open pull request with its CI state in the final report and the lead merges or closes it.
 8. **Pending lead pass.** No project is "accepted" until the lead's independent browser pass (section 12, item 9)
    is recorded. Before that it is "built and awaiting review".
