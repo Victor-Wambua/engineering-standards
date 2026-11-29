@@ -304,3 +304,15 @@ document and why; what the owner should check on a physical phone, tablet and de
    it lists each open pull request with its CI state in the final report and the lead merges or closes it.
 8. **Pending lead pass.** No project is "accepted" until the lead's independent browser pass (section 12, item 9)
    is recorded. Before that it is "built and awaiting review".
+9. **Phone first screen.** The demo banner is one line on a phone (about 50 px) with a "Details" control that holds the
+   full text, the guided path, Reset demo and the source link. The first screen shows the product, not the banner.
+   A status line that only matters to screen readers is visually hidden, not shown above a form.
+10. **Numbers never break.** No table cell or label breaks a figure across lines at 320 px (no "2,80" over "0").
+    Use shorter headings, tighter padding or a stacked layout under 480 px, tabular figures, and a test for it.
+    A long list of near-identical blocks on a phone (every fee head, every day) is grouped and collapsed by default
+    when it is paid or zero.
+11. **A paid screen updates everything on it.** After a payment is confirmed, any balance or "you owe" heading on the
+    same screen shows the new figure, and the status panel is scrolled into view and announced.
+12. **First load.** The sign-in or landing screen of a static demo stays under the first-load budget; a database
+    engine that is only needed after sign-in is loaded lazily, and where that is not done the deviation is
+    recorded with its size.
