@@ -274,3 +274,32 @@ A project that misses any item is **not accepted**; it is reported with the gap,
 What was built; the acceptance table summary (met / not met / not verified); test counts and coverage figures; CI
 and demo URLs with the HTTP status; performance numbers; accessibility results; every deviation from this
 document and why; what the owner should check on a physical phone, tablet and desktop.
+
+## 14. Rules added after wave 1 (these are binding)
+
+1. **Boundary between projects.** A builder never writes to another project's repository, database, secrets or
+   deployment, including the gateway's database. If a project needs something from another system (for example a
+   server-side gateway key), the builder stops, records the need in `docs/OPERATIONS.md`, and asks the lead, who
+   provisions it through a documented procedure. Reading other repos is always fine.
+2. **Deploying.** Builders do not deploy, create cloud resources or set secrets unless the owner explicitly directs
+   it in that session. "Deploy-ready" (config, migrations, seed, exact steps, variable names) is the acceptance
+   bar. Anything that was deployed, created or written outside the repo is listed in `docs/OPERATIONS.md`: what,
+   where, when, and how to undo it.
+3. **Repositories are created by the lead** before a session starts, so a permission stop on repo creation cannot
+   block a build. A builder still pushes, edits repo settings and enables Pages itself; if any of that is denied it
+   stops and reports which action.
+4. **Shared-state demos need a reset.** A demo whose state is shared between visitors (a Worker with a database)
+   must ship a nightly scheduled reset to seed data, an owner-only reset, a banner saying "shared demo, resets
+   nightly", and no real data. Per-visitor demos (state in the browser) must ship a Reset control. A demo with
+   neither fails the acceptance row L1.
+5. **Reproducible measurements.** Lighthouse, axe and the link checker are installed as dev dependencies and run
+   by package scripts (and CI where possible), not by ad hoc `npx` downloads. If the network blocks a tool, the
+   criterion is "not verified", never skipped silently.
+6. **Evidence labels.** The final report and `docs/ACCEPTANCE.md` separate "verified by script" from "viewed in a
+   real browser by the builder" from "verified by the lead" from "not verified". "CI is green" always means the
+   `main` branch at the final commit, not a branch or a bot's pull request.
+7. **Dependency bots.** Dependabot is configured weekly, grouped, with at most three open pull requests. The builder
+   merges or closes the pull requests it caused (after CI is green) before the final report, so a new repo does not
+   open with a pile of stale bot branches.
+8. **Pending lead pass.** No project is "accepted" until the lead's independent browser pass (section 12, item 9)
+   is recorded. Before that it is "built and awaiting review".
