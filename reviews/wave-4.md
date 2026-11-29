@@ -32,6 +32,14 @@ Date: 2026-11-30. Reviewer: the lead. Method as in `wave-1.md` (Chromium with ph
 4. **Dependabot:** Kibarua Pay #1 and Paybill Reconcile #1 are green and clean. The Paybill session reported that its
    environment denied the merge. The lead merges them once the owner agrees to Dependabot merges.
 
+## Fixes re-checked (2026-11-30)
+
+1. Pikipiki `9c52358`: receipt links measure 48 px at 360 px; the summary now says "1 contract". CI green.
+2. Kibarua Pay `04a07a8`: seeded requests are stamped 01:08 to 01:38 EAT against a clock of 01:58, none in the future.
+   CI green.
+3. Paybill Reconcile `c1ce983`: "to the shilling". CI green. The v0.1.0 tag still points at `1c8438a`, so the release
+   does not include this wording fix (moving a tag is the owner's call).
+
 ## Not walked by me (so not claimed)
 
 - Pikipiki: agent contract creation, off-days, demo clock and arrears, default case with a second person, completion
